@@ -256,16 +256,15 @@ fn parse_track(
                             value.as_int(),
                         ));
                     }
-                    MidiMessage::PitchBend { .. } | MidiMessage::Aftertouch { .. } => {
-                        if strict {
-                            return Err(
-                                "file contains per-note expression (pitch bend / aftertouch) which this importer cannot represent; disable strict mode to drop those events".into()
-                            );
-                        }
+                    MidiMessage::PitchBend { .. } | MidiMessage::Aftertouch { .. } if strict => {
+                        return Err(
+                            "file contains per-note expression (pitch bend / aftertouch) which this importer cannot represent; disable strict mode to drop those events".into()
+                        );
                     }
                     _ => {
-                        // ProgramChange, ChannelAftertouch — not representable
-                        // in the fugue schema today. Dropped silently.
+                        // ProgramChange, ChannelAftertouch, and (outside strict
+                        // mode) pitch bend / aftertouch — not representable in
+                        // the fugue schema today. Dropped silently.
                     }
                 }
             }

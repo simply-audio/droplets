@@ -273,20 +273,17 @@ impl TimedFugueEventExt for TimedFugueEvent {
 
 /// How a promoted fugue places itself on the song-grid when its quantize
 /// target isn't already aligned to its `duration_beats`.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, TS, schemars::JsonSchema)]
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize, TS, schemars::JsonSchema,
+)]
 #[ts(export)]
 #[serde(rename_all = "snake_case")]
 pub enum StartMode {
     /// Fugue joins the implicit always-running grid at its current phase.
+    #[default]
     Phase,
     /// Fugue waits for the next iteration boundary, then plays from pattern-beat-0.
     Boundary,
-}
-
-impl Default for StartMode {
-    fn default() -> Self {
-        Self::Phase
-    }
 }
 
 /// A complete fugue definition ready for playback in Droplets' sequencer.
