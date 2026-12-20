@@ -1,5 +1,4 @@
 /target
-Cargo.lock
 /target/*
 # ts-rs default output — we write to frontend/src/types via .cargo/config.toml
 /bindings/
